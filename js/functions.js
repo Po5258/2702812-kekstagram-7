@@ -1,18 +1,19 @@
-function checkStringLength(string, maxLength) {
-  return string.length <= maxLength;
-}
+const parseTimeToMinutes = (time) => {
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+};
 
-function isPalindrome(string) {
-  const cleanString = string.toLowerCase().replaceAll(' ', '');
-  const reversedString = cleanString.split('').reverse().join('');
-  return cleanString === reversedString;
-}
+const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, meetingDuration) => {
+  const workStartMinutes = parseTimeToMinutes(workStart);
+  const workEndMinutes = parseTimeToMinutes(workEnd);
+  const meetingStartMinutes = parseTimeToMinutes(meetingStart);
+  const meetingEndMinutes = meetingStartMinutes + meetingDuration;
 
-console.log(checkStringLength('проверяемая строка', 20));
-console.log(checkStringLength('проверяемая строка', 18));
-console.log(checkStringLength('проверяемая строка', 10));
+  return meetingStartMinutes >= workStartMinutes && meetingEndMinutes <= workEndMinutes;
+};
 
-console.log(isPalindrome('топот'));
-console.log(isPalindrome('ДовОд'));
-console.log(isPalindrome('Кекс'));
-console.log(isPalindrome('Лёша на полке клопа нашёл'));
+isMeetingWithinWorkday('08:00', '17:30', '14:00', 90);
+isMeetingWithinWorkday('8:0', '10:0', '8:0', 120);
+isMeetingWithinWorkday('08:00', '14:30', '14:00', 90);
+isMeetingWithinWorkday('14:00', '17:30', '08:0', 90);
+isMeetingWithinWorkday('8:00', '17:30', '08:00', 900);

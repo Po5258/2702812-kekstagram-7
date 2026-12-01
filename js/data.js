@@ -12,7 +12,7 @@ const MESSAGES = [
 const DESCRIPTIONS = ['Отличный день!', 'Прекрасный вид.', 'Тестирую камеру.', 'Яркие краски.', 'Просто красивый кадр.'];
 
 const generatePhotoId = createUniqueIdGenerator();
-const generateCommentId = createUniqueIdGenerator(); 
+const generateCommentId = createUniqueIdGenerator();
 
 const createMessage = () => {
   const sentencesCount = getRandomInteger(1, 2);
