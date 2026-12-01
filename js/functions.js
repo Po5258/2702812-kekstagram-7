@@ -1,9 +1,19 @@
+export function checkStringLength(string, maxLength) {
+  return string.length <= maxLength;
+}
+
+export function isPalindrome(string) {
+  const cleanString = string.toLowerCase().replaceAll(' ', '');
+  const reversedString = cleanString.split('').reverse().join('');
+  return cleanString === reversedString;
+}
+
 const parseTimeToMinutes = (time) => {
   const [hours, minutes] = time.split(':').map(Number);
   return hours * 60 + minutes;
 };
 
-const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, meetingDuration) => {
+export const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, meetingDuration) => {
   const workStartMinutes = parseTimeToMinutes(workStart);
   const workEndMinutes = parseTimeToMinutes(workEnd);
   const meetingStartMinutes = parseTimeToMinutes(meetingStart);
@@ -11,9 +21,3 @@ const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, meetingDuratio
 
   return meetingStartMinutes >= workStartMinutes && meetingEndMinutes <= workEndMinutes;
 };
-
-isMeetingWithinWorkday('08:00', '17:30', '14:00', 90);
-isMeetingWithinWorkday('8:0', '10:0', '8:0', 120);
-isMeetingWithinWorkday('08:00', '14:30', '14:00', 90);
-isMeetingWithinWorkday('14:00', '17:30', '08:0', 90);
-isMeetingWithinWorkday('8:00', '17:30', '08:00', 900);
