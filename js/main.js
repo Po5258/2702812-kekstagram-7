@@ -1,4 +1,5 @@
 import { createPhotos } from './data.js';
+import { renderThumbnails } from './thumbnails.js';
 
-const simulatedPhotos = createPhotos();
-console.log(simulatedPhotos);
+const photos = createPhotos();
+renderThumbnails(photos);
